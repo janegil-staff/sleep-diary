@@ -1,0 +1,166 @@
+// src/lib/i18n.js
+import arSA from "@/locales/ar-SA.json";
+import bgBG from "@/locales/bg-BG.json";
+import bsBA from "@/locales/bs-BA.json";
+import caES from "@/locales/ca-ES.json";
+import csCZ from "@/locales/cs-CZ.json";
+import daDK from "@/locales/da-DK.json";
+import deDE from "@/locales/de-DE.json";
+import elGR from "@/locales/el-GR.json";
+import enUS from "@/locales/en-US.json";
+import esES from "@/locales/es-ES.json";
+import etEE from "@/locales/et-EE.json";
+import fiFI from "@/locales/fi-FI.json";
+import frFR from "@/locales/fr-FR.json";
+import heIL from "@/locales/he-IL.json";
+import hrHR from "@/locales/hr-HR.json";
+import huHU from "@/locales/hu-HU.json";
+import isIS from "@/locales/is-IS.json";
+import itIT from "@/locales/it-IT.json";
+import jaJP from "@/locales/ja-JP.json";
+import ltLT from "@/locales/lt-LT.json";
+import lvLV from "@/locales/lv-LV.json";
+import mkMK from "@/locales/mk-MK.json";
+import nbNO from "@/locales/nb-NO.json";
+import nlNL from "@/locales/nl-NL.json";
+import plPL from "@/locales/pl-PL.json";
+import ptBR from "@/locales/pt-BR.json";
+import ptPT from "@/locales/pt-PT.json";
+import roRO from "@/locales/ro-RO.json";
+import ruRU from "@/locales/ru-RU.json";
+import skSK from "@/locales/sk-SK.json";
+import slSI from "@/locales/sl-SI.json";
+import srRS from "@/locales/sr-RS.json";
+import svSE from "@/locales/sv-SE.json";
+import trTR from "@/locales/tr-TR.json";
+import ukUA from "@/locales/uk-UA.json";
+
+export const DEFAULT_LOCALE = "nb-NO";
+export const LOCALE_COOKIE = "locale";
+
+export const DICTIONARIES = {
+  "ar-SA": arSA,
+  "bg-BG": bgBG,
+  "bs-BA": bsBA,
+  "ca-ES": caES,
+  "cs-CZ": csCZ,
+  "da-DK": daDK,
+  "de-DE": deDE,
+  "el-GR": elGR,
+  "en-US": enUS,
+  "es-ES": esES,
+  "et-EE": etEE,
+  "fi-FI": fiFI,
+  "fr-FR": frFR,
+  "he-IL": heIL,
+  "hr-HR": hrHR,
+  "hu-HU": huHU,
+  "is-IS": isIS,
+  "it-IT": itIT,
+  "ja-JP": jaJP,
+  "lt-LT": ltLT,
+  "lv-LV": lvLV,
+  "mk-MK": mkMK,
+  "nb-NO": nbNO,
+  "nl-NL": nlNL,
+  "pl-PL": plPL,
+  "pt-BR": ptBR,
+  "pt-PT": ptPT,
+  "ro-RO": roRO,
+  "ru-RU": ruRU,
+  "sk-SK": skSK,
+  "sl-SI": slSI,
+  "sr-RS": srRS,
+  "sv-SE": svSE,
+  "tr-TR": trTR,
+  "uk-UA": ukUA,
+};
+
+// The 35 languages, each shown in its own script. `images` is the folder for screenshots under
+// /public/images/about-app/
+export const LANGUAGES = [
+  { code: "ar-SA", name: "العربية", flag: "🇸🇦", images: "ar-SA", dir: "rtl" },
+  { code: "bg-BG", name: "Български", flag: "🇧🇬", images: "bg-BG" },
+  { code: "bs-BA", name: "Bosanski", flag: "🇧🇦", images: "bs-BA" },
+  { code: "ca-ES", name: "Català", flag: "", images: "ca-ES" },
+  { code: "cs-CZ", name: "Čeština", flag: "🇨🇿", images: "cs-CZ" },
+  { code: "da-DK", name: "Dansk", flag: "🇩🇰", images: "da-DK" },
+  { code: "de-DE", name: "Deutsch", flag: "🇩🇪", images: "de-DE" },
+  { code: "el-GR", name: "Ελληνικά", flag: "🇬🇷", images: "el-GR" },
+  { code: "en-US", name: "English", flag: "🇬🇧", images: "en-US" },
+  { code: "es-ES", name: "Español", flag: "🇪🇸", images: "es-ES" },
+  { code: "et-EE", name: "Eesti", flag: "🇪🇪", images: "et-EE" },
+  { code: "fi-FI", name: "Suomi", flag: "🇫🇮", images: "fi-FI" },
+  { code: "fr-FR", name: "Français", flag: "🇫🇷", images: "fr-FR" },
+  { code: "he-IL", name: "עברית", flag: "🇮🇱", images: "he-IL", dir: "rtl" },
+  { code: "hr-HR", name: "Hrvatski", flag: "🇭🇷", images: "hr-HR" },
+  { code: "hu-HU", name: "Magyar", flag: "🇭🇺", images: "hu-HU" },
+  { code: "is-IS", name: "Íslenska", flag: "🇮🇸", images: "is-IS" },
+  { code: "it-IT", name: "Italiano", flag: "🇮🇹", images: "it-IT" },
+  { code: "ja-JP", name: "日本語", flag: "🇯🇵", images: "ja-JP" },
+  { code: "lt-LT", name: "Lietuvių", flag: "🇱🇹", images: "lt-LT" },
+  { code: "lv-LV", name: "Latviešu", flag: "🇱🇻", images: "lv-LV" },
+  { code: "mk-MK", name: "Македонски", flag: "🇲🇰", images: "mk-MK" },
+  { code: "nb-NO", name: "Norsk", flag: "🇳🇴", images: "nb-NO" },
+  { code: "nl-NL", name: "Nederlands", flag: "🇳🇱", images: "nl-NL" },
+  { code: "pl-PL", name: "Polski", flag: "🇵🇱", images: "pl-PL" },
+  { code: "pt-BR", name: "Português (Brasil)", flag: "🇧🇷", images: "pt-BR" },
+  { code: "pt-PT", name: "Português", flag: "🇵🇹", images: "pt-PT" },
+  { code: "ro-RO", name: "Română", flag: "🇷🇴", images: "ro-RO" },
+  { code: "ru-RU", name: "Русский", flag: "🇷🇺", images: "ru-RU" },
+  { code: "sk-SK", name: "Slovenčina", flag: "🇸🇰", images: "sk-SK" },
+  { code: "sl-SI", name: "Slovenščina", flag: "🇸🇮", images: "sl-SI" },
+  { code: "sr-RS", name: "Српски", flag: "🇷🇸", images: "sr-RS" },
+  { code: "sv-SE", name: "Svenska", flag: "🇸🇪", images: "sv-SE" },
+  { code: "tr-TR", name: "Türkçe", flag: "🇹🇷", images: "tr-TR" },
+  { code: "uk-UA", name: "Українська", flag: "🇺🇦", images: "uk-UA" },
+];
+
+export const isSupported = (code) => Object.hasOwn(DICTIONARIES, code ?? "");
+
+const findLanguage = (code) => LANGUAGES.find((l) => l.code === code);
+
+export const getDir = (code) => findLanguage(code)?.dir ?? "ltr";
+
+// Folder with the "About the app" screenshots for a locale
+export const getImageFolder = (code) =>
+  findLanguage(code)?.images ?? findLanguage(DEFAULT_LOCALE).images;
+
+// Language part only ("pt-PT" → "pt"); the first code listed wins for a shared language
+const BY_LANGUAGE = {};
+for (const { code } of LANGUAGES) BY_LANGUAGE[code.split("-")[0].toLowerCase()] ??= code;
+BY_LANGUAGE.no = BY_LANGUAGE.nn = "nb-NO";
+BY_LANGUAGE.pt = "pt-PT";
+
+// Maps any tag ("en", "en-GB", "no", "sv", "pt_br", the old short codes) to a supported locale, or null
+export function normalizeLocale(code) {
+  if (!code) return null;
+  const tag = String(code).trim().replace("_", "-");
+  const exact = Object.keys(DICTIONARIES).find((c) => c.toLowerCase() === tag.toLowerCase());
+  if (exact) return exact;
+  return BY_LANGUAGE[tag.split("-")[0].toLowerCase()] ?? null;
+}
+
+// Missing keys fall back to Norwegian
+export const getDictionary = (code) => ({
+  ...DICTIONARIES[DEFAULT_LOCALE],
+  ...(DICTIONARIES[code] ?? {}),
+});
+
+// Picks the best supported locale from an Accept-Language header
+export function matchAcceptLanguage(header = "") {
+  const wanted = header
+    .split(",")
+    .map((part) => part.split(";")[0].trim())
+    .filter(Boolean);
+
+  for (const tag of wanted) {
+    const match = normalizeLocale(tag);
+    if (match) return match;
+  }
+  return DEFAULT_LOCALE;
+}
+
+// Locale for Intl: always the Gregorian calendar and 0-9, also in Arabic (ar-SA would otherwise
+// show Hijri dates, which don't match the calendar grid)
+export const intlLocale = (code) => `${code}-u-ca-gregory-nu-latn`;
