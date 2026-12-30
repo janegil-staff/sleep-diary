@@ -4,7 +4,7 @@ import { demoPatient } from "@/lib/demoPatient";
 import { readPatient } from "@/lib/sleepFormat";
 
 const API_URL = process.env.API_URL ?? "https://server.sleeplogbook.com";
-const DEMO_CODE = process.env.NODE_ENV === "production" ? "" : process.env.DEMO_CODE;
+const DEMO_CODE = process.env.DEMO_CODE ?? "";
 
 const fail = (status, error) => ({ status, body: { error } });
 
